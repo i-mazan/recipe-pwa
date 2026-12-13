@@ -131,6 +131,25 @@ const state = {
 const saveMenu = () => saveLS(LS_MENU, state.menu);
 const saveBackup = () => saveLS(LS_BACKUP, state.backup);
 
+// Cooking time: the form takes plain minutes ("65") and stores "1ч 5 мин".
+// Anything that isn't just a number is kept as typed.
+function fmtTime(v) {
+  const s = String(v || '').trim();
+  if (!/^\d+$/.test(s)) return s;
+  const m = Number(s);
+  if (!m) return '';
+  if (m < 60) return `${m} мин`;
+  const h = Math.floor(m / 60), rest = m % 60;
+  return rest ? `${h}ч ${rest} мин` : `${h}ч`;
+}
+// Turns a stored time back into minutes for the form ("1 ч 30 мин" → 90); '' if it can't.
+function timeToMinutes(v) {
+  const s = String(v || '').trim().toLowerCase();
+  const m = s.match(/^(?:(\d+)\s*ч\w*\.?)?\s*(?:(\d+)\s*мин\w*\.?)?$/);
+  if (!s || !m || (!m[1] && !m[2])) return /^\d+$/.test(s) ? s : '';
+  return String(Number(m[1] || 0) * 60 + Number(m[2] || 0));
+}
+
 // Brings any stored or imported recipe into the current shape.
 function normalize(r) {
   const str = v => (typeof v === 'string' ? v : v == null ? '' : String(v));
@@ -384,7 +403,7 @@ function renderForm(id) {
     </div>
 
     <div class="row2">
-      <div><label class="flabel" for="f-time">Время</label><input class="input" id="f-time" placeholder="25 мин" value="${esc(r.time)}"></div>
+      <div><label class="flabel" for="f-time">Время</label><input class="input" id="f-time" inputmode="numeric" placeholder="в минутах" value="${esc(timeToMinutes(r.time) || r.time)}"></div>
       <div><label class="flabel" for="f-portions">Порции</label><input class="input" id="f-portions" inputmode="numeric" placeholder="2" value="${esc(r.portions)}"></div>
     </div>
 
@@ -503,7 +522,7 @@ function renderForm(id) {
       title,
       kind: kindNow(),
       meals: [...document.querySelectorAll('#f-meals .chip.on')].map(b => b.dataset.meal),
-      time: $('#f-time').value,
+      time: fmtTime($('#f-time').value),
       portions: $('#f-portions').value,
       ingredients: [...document.querySelectorAll('#f-ings .ing-row')].map(row => ({
         qty: row.querySelector('.qty').value, name: row.querySelector('.prod').value,
