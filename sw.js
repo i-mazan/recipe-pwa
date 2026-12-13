@@ -1,7 +1,7 @@
 'use strict';
 
 // Bump CACHE on every change so phones pick up the new version.
-const CACHE = 'recipes-v10';
+const CACHE = 'recipes-v11';
 const ASSETS = [
   './',
   'index.html',

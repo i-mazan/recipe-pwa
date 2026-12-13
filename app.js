@@ -704,7 +704,7 @@ async function exportBackup() {
   const recipes = [...state.recipes.values()];
   if (!recipes.length) { toast('Пока нечего сохранять'); return; }
   const data = { app: 'recipe-book', version: 1, exportedAt: new Date().toISOString(), recipes };
-  const name = `рецепты-${dayKey()}.json`;
+  const name = `recipe_${dayKey()}.json`;
   const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
   const file = new File([blob], name, { type: 'application/json' });
 
