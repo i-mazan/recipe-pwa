@@ -1,0 +1,4 @@
+preview.html
+icon-options.html
+*.json
+!manifest.webmanifest

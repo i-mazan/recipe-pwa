@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Мои рецепты</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#FFF8EC">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Рецепты">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app"></main>
+
+  <nav class="tabs" id="tabs">
+    <a href="#/" data-tab="list"><span class="ico">📖</span>Рецепты</a>
+    <a href="#/menu" data-tab="menu"><span class="ico">🗓️</span>Меню</a>
+    <a href="#/settings" data-tab="settings"><span class="ico">⚙️</span>Настройки</a>
+  </nav>
+
+  <div id="sheet-root"></div>
+  <div id="toast" class="toast" hidden></div>
+  <input type="file" id="photo-input" accept="image/*" hidden>
+  <input type="file" id="import-input" accept=".json,application/json" hidden>
+
+  <script src="app.js"></script>
+</body>
+</html>
