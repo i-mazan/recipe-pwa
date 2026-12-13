@@ -189,6 +189,7 @@ textarea.input { resize: vertical; min-height: 44px; line-height: 1.4; }
 }
 .collapse-row span { font-size: 14px; }
 .form-actions { margin-top: 22px; }
+.form-actions #save { width: 70%; max-width: 280px; margin: 0 auto; }
 
 /* ---- Menu ---- */
 .day { background: var(--card); border-radius: 14px; border: 1px solid var(--sand-soft); padding: 10px 12px; margin-bottom: 12px; }

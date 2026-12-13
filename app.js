@@ -448,11 +448,15 @@ function renderForm(id) {
     const row = document.createElement('div');
     row.className = 'ing-row';
     row.innerHTML = `
-      <input class="input qty" placeholder="Сколько" value="${esc(i.qty)}">
-      <input class="input prod" placeholder="Продукт" value="${esc(i.name)}">
+      <input class="input qty" placeholder="Сколько" autocomplete="off">
+      <input class="input prod" placeholder="Продукт" autocomplete="off">
       <button type="button" class="x-btn" aria-label="Убрать">×</button>`;
     row.querySelector('.x-btn').addEventListener('click', () => row.remove());
     $('#f-ings').appendChild(row);
+    // Values are set after the row is on the page so the phone browser can't
+    // copy the previous row's text into a new empty row.
+    row.querySelector('.qty').value = i.qty || '';
+    row.querySelector('.prod').value = i.name || '';
     if (focus) row.querySelector('.qty').focus();
   }
   (r.ingredients.length ? r.ingredients : [{}, {}]).forEach(i => addIng(i));
@@ -467,10 +471,11 @@ function renderForm(id) {
     row.className = 'step-row';
     row.innerHTML = `
       <span class="num"></span>
-      <textarea class="input" rows="2" placeholder="Опиши шаг…">${esc(text)}</textarea>
+      <textarea class="input" rows="2" placeholder="Опиши шаг…" autocomplete="off"></textarea>
       <button type="button" class="x-btn" aria-label="Убрать">×</button>`;
     row.querySelector('.x-btn').addEventListener('click', () => { row.remove(); renumber(); });
     $('#f-steps').appendChild(row);
+    row.querySelector('textarea').value = text || '';
     renumber();
     if (focus) row.querySelector('textarea').focus();
   }
